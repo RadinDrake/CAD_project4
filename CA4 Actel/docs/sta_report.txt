@@ -1,0 +1,72 @@
+=== Netlist audit ===
+  c1 modules       : 8
+  c2 modules       : 908
+  Actel modules    : 916
+  register cells   : 16  (268 flip-flop bits)
+  ROM instances    : 2
+
+=== register/ROM -> register/ROM/output  (limit 250 ps) ===
+     240 ps  slack    +10 ps  -> datapath.tree.r_m1.d[8]   (6 modules in series)
+            register datapath.y1reg                                                   0
+            c2  datapath.tree.u96.u                                             40
+            c2  datapath.tree.u211.x1.u                                         80
+            c2  datapath.tree.u211.x2.u                                        120
+            c2  datapath.tree.u214.mj                                          160
+            c2  datapath.tree.u225.x1.u                                        200
+            c2  datapath.tree.u225.x2.u                                        240
+     240 ps  slack    +10 ps  -> datapath.tree.r_m1.d[45]   (6 modules in series)
+            register datapath.y1reg                                                   0
+            c2  datapath.tree.u110.u                                            40
+            c2  datapath.tree.u323.mj                                           80
+            c2  datapath.tree.u342.mj                                          120
+            c2  datapath.tree.u356.mj                                          160
+            c2  datapath.tree.u367.mj                                          200
+            c2  datapath.tree.u374.mj                                          240
+     240 ps  slack    +10 ps  -> datapath.tree.r_m1.d[43]   (6 modules in series)
+            register datapath.y1reg                                                   0
+            c2  datapath.tree.u110.u                                            40
+            c2  datapath.tree.u323.mj                                           80
+            c2  datapath.tree.u342.mj                                          120
+            c2  datapath.tree.u356.mj                                          160
+            c2  datapath.tree.u367.mj                                          200
+            c2  datapath.tree.u374.x2.u                                        240
+
+=== primary input -> register/ROM  (limit 125 ps) ===
+      40 ps  slack    +85 ps  -> datapath.sat_LUT.en[0]   (1 modules in series)
+            c2  ctrl.u_start.u.u                                                40
+      40 ps  slack    +85 ps  -> datapath.sat_LUT.addr[7]   (1 modules in series)
+            c2  datapath.idx_msb.u.u                                            40
+       0 ps  slack   +125 ps  -> datapath.y2reg.rst[0]   (0 modules in series)
+
+=== Worst arrival time per destination register / port (register -> endpoint) ===
+   240 ps (6 modules)  datapath.tnreg
+   240 ps (6 modules)  datapath.tree.r_c3
+   240 ps (6 modules)  datapath.tree.r_m1
+   200 ps (5 modules)  datapath.dreg
+   160 ps (4 modules)  ctrl.tokens
+   160 ps (4 modules)  datapath.sat_LUT
+   160 ps (4 modules)  datapath.tree.r_c0
+   160 ps (4 modules)  datapath.tree.r_c4
+    80 ps (2 modules)  datapath.y1reg
+     0 ps (0 modules)  datapath.a1reg
+     0 ps (0 modules)  datapath.a2reg
+     0 ps (0 modules)  datapath.b0reg
+     0 ps (0 modules)  datapath.coef_ROM
+     0 ps (0 modules)  datapath.s1reg
+     0 ps (0 modules)  datapath.s2reg
+     0 ps (0 modules)  datapath.tree.r_c1
+     0 ps (0 modules)  datapath.tree.r_c2
+     0 ps (0 modules)  datapath.y2reg
+     0 ps (0 modules)  port y_out
+     0 ps (0 modules)  port y_valid
+
+=== Path delay histogram (register -> endpoint) ===
+   240 ps (6 modules): 35 endpoints
+   200 ps (5 modules): 45 endpoints
+   160 ps (4 modules): 14 endpoints
+   120 ps (3 modules): 15 endpoints
+    80 ps (2 modules): 26 endpoints
+    40 ps (1 modules): 7 endpoints
+     0 ps (0 modules): 145 endpoints
+
+TIMING MET: critical path 240 ps < 250 ps

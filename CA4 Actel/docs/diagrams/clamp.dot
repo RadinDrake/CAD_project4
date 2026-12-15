@@ -1,0 +1,9 @@
+digraph clamp {
+  rankdir=LR; fontname="Helvetica"; node [fontname="Helvetica", shape=box, style="rounded,filled", fillcolor="#eef3ff", fontsize=11]; edge [fontname="Helvetica", fontsize=9];
+  label="clamp: tn[9:0] -> y[7:0], 2 c1 levels (80 ps)"; labelloc=t;
+  t9 [label="tn[9]", shape=plaintext, style=""]; t87 [label="tn[8], tn[7]", shape=plaintext, style=""]; tk [label="tn[k], k=0..6", shape=plaintext, style=""];
+  q  [label="c1 'ovf'\nS0=tn9\nA-branch: tn8 ? 1 : tn7   (OR)\nB-branch: tn8 ? tn7 : 0   (AND)\nq", fillcolor="#ffe9c7"];
+  yk [label="c1 'sel' x7\nS0=tn9\nA-branch: q ? 1 : tn[k]   (q | tn[k])\nB-branch: q ? tn[k] : 0   (q & tn[k])\ny[k]", fillcolor="#ffe9c7"];
+  y7 [label="y[7] = tn[9]\n(wire)", shape=plaintext, style=""];
+  t9 -> q; t87 -> q; q -> yk; t9 -> yk; tk -> yk; t9 -> y7;
+}

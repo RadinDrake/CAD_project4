@@ -1,0 +1,15 @@
+digraph top {
+  rankdir=LR; fontname="Helvetica"; node [fontname="Helvetica", shape=box, style="rounded,filled", fillcolor="#eef3ff"]; edge [fontname="Helvetica", fontsize=10];
+  label="top: controller + data path"; labelloc=t;
+  in_x  [label="x_in[7:0]", shape=plaintext, fillcolor=white, style=""];
+  in_se [label="sample_en", shape=plaintext, fillcolor=white, style=""];
+  in_c  [label="clk, rst", shape=plaintext, fillcolor=white, style=""];
+  out_y [label="y_out[7:0]", shape=plaintext, fillcolor=white, style=""];
+  out_v [label="y_valid", shape=plaintext, fillcolor=white, style=""];
+  ctrl [label="controller\n(7-bit one-hot token\nregister + busy/start logic)", fillcolor="#ffe9c7"];
+  dp   [label="dp  (data path)\nsat LUT, d = s[n]-s[n-2]\nMAC tree, CPA, clamp\ny / s histories", fillcolor="#d9f2d9"];
+  in_se -> ctrl; in_c -> ctrl; in_c -> dp;
+  in_x -> dp [label="x"];
+  ctrl -> dp [label="ld_x, ld_b0, ld_a1, ld_a2\nsel_coef[1:0], ld_y"];
+  dp -> out_y; ctrl -> out_v;
+}
