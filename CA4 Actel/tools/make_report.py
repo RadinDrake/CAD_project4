@@ -26,7 +26,7 @@ html = """<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 body{font-family:'Noto Naskh Arabic','DejaVu Sans',sans-serif;line-height:1.9;max-width:980px;margin:auto;padding:20px;font-size:15px}
 table{border-collapse:collapse;width:100%%;margin:10px 0}th,td{border:1px solid #999;padding:4px 8px;text-align:right}
 th{background:#eef}code,pre{direction:ltr;unicode-bidi:plaintext;font-family:'DejaVu Sans Mono',monospace;font-size:12px}
-pre{background:#f5f5f5;padding:8px;text-align:left;overflow-x:auto}img{max-width:100%%;max-height:560px;display:block;margin:10px auto}
+pre{background:#f5f5f5;padding:8px;text-align:left;overflow-x:auto}img{max-width:100%%;max-height:620px;display:block;margin:10px auto}
 h1,h2,h3{color:#1a3a6a}
 </style></head><body>%s</body></html>""" % body
 out = os.path.join(DOCS, "report.html")
