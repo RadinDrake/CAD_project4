@@ -1,0 +1,27 @@
+digraph dp {
+  rankdir=LR; fontname="Helvetica"; nodesep=0.35; ranksep=0.5;
+  node [fontname="Helvetica", shape=box, style="rounded,filled", fillcolor="#eef3ff", fontsize=11]; edge [fontname="Helvetica", fontsize=9];
+  label="Data path (cycle numbers: 0 = cycle in which sample_en is high)"; labelloc=t;
+
+  x   [label="x_in", shape=plaintext, style=""];
+  inv [label="inv (1 c2)\nx[7] -> ~x[7]"];
+  sat [label="ROM sat_LUT 256x8\nSYNC=1, en = ld_x", fillcolor="#f7d6d6"];
+  s1  [label="s1reg\n(ld_y)", fillcolor="#fff2b3"]; s2 [label="s2reg\n(ld_y)", fillcolor="#fff2b3"];
+  sub [label="prefix_adder W=9\nd = sn - s2\n(6 levels, cycle 1)", fillcolor="#d9f2d9"];
+  dreg[label="dreg\n9 FF", fillcolor="#fff2b3"];
+  crom[label="ROM coef 4x8\nSYNC=0", fillcolor="#f7d6d6"];
+  b0  [label="b0reg\n(ld_b0)", fillcolor="#fff2b3"]; a1 [label="a1reg\n(ld_a1)", fillcolor="#fff2b3"]; a2 [label="a2reg\n(ld_a2)", fillcolor="#fff2b3"];
+  tree[label="mac_tree (generated)\nT = B0*d - A1*y1 - A2*y2 + 32\ncarry-save, <= 6 levels / stage\ncycles -2 ... 3", fillcolor="#d9f2d9", width=2.6];
+  cpa [label="prefix_adder W=16\ns_row + c_row\n(6 levels, cycle 4)", fillcolor="#d9f2d9"];
+  tn  [label="tnreg\nT[15:6]  10 FF", fillcolor="#fff2b3"];
+  clp [label="clamp\n2 c1 levels\n(cycle 5)", fillcolor="#d9f2d9"];
+  y1  [label="y1reg = y_out\n(ld_y)", fillcolor="#fff2b3"]; y2 [label="y2reg\n(ld_y)", fillcolor="#fff2b3"];
+
+  x -> inv -> sat [label="index"];
+  sat -> sub [label="sn"]; sat -> s1 [label="sn"]; s1 -> s2; s2 -> sub [label="s2"];
+  sub -> dreg -> tree [label="d"];
+  crom -> b0; crom -> a1; crom -> a2;
+  b0 -> tree; a1 -> tree; a2 -> tree;
+  y1 -> tree [label="y1"]; y2 -> tree [label="y2"];
+  tree -> cpa [label="s_row, c_row"]; cpa -> tn -> clp -> y1 [label="y_next"]; y1 -> y2;
+}

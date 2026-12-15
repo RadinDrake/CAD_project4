@@ -1,0 +1,23 @@
+digraph cells {
+  rankdir=LR; fontname="Helvetica"; node [fontname="Helvetica", shape=box, style="rounded,filled", fillcolor="#eef3ff", fontsize=11]; edge [fontname="Helvetica", fontsize=9];
+  label="Building blocks (each box labelled c2 / c1 is ONE Actel module, 40 ps)"; labelloc=t;
+  subgraph cluster_fn2 { label="fn2: any 2-input function, 1 c2\n s1=A1|B1=a, s0=A0&B0=b, D=TT"; style=dashed;
+    fa_ [label="a", shape=plaintext, style=""]; fb_ [label="b", shape=plaintext, style=""];
+    fc  [label="c2\nD00..D11 = TT", fillcolor="#d9f2d9"]; fy [label="y = TT[{a,b}]", shape=plaintext, style=""];
+    fa_ -> fc [label="A1"]; fb_ -> fc [label="A0"]; fc -> fy; }
+  subgraph cluster_fa { label="fa: full adder, 3 c2 (sum 2 levels, carry 1 level)"; style=dashed;
+    a [shape=plaintext, style=""]; b [shape=plaintext, style=""]; c [shape=plaintext, style=""];
+    p [label="c2 xor\np = a^b", fillcolor="#d9f2d9"]; s [label="c2 xor\ns = p^c", fillcolor="#d9f2d9"]; m [label="c2 maj\nsel=(a,b)\nD=(0,c,c,1)", fillcolor="#d9f2d9"];
+    a -> p; b -> p; p -> s; c -> s; a -> m; b -> m; c -> m;
+    so [label="s", shape=plaintext, style=""]; co [label="cy", shape=plaintext, style=""]; s -> so; m -> co; }
+  subgraph cluster_fa1 { label="fa_one: a+b+1, 2 c2 (both outputs 1 level)"; style=dashed;
+    ga [label="a", shape=plaintext, style=""]; gb [label="b", shape=plaintext, style=""];
+    gx [label="c2 xnor\ns = ~(a^b)", fillcolor="#d9f2d9"]; go [label="c2 or\ncy = a|b", fillcolor="#d9f2d9"];
+    ga -> gx; gb -> gx; ga -> go; gb -> go; }
+  subgraph cluster_pp { label="prefix cell: G' = G | (P & Gj), 1 c2\n s1 = A1|B1 = G, s0 = A0&B0 = P&Gj, D=(0,1,1,1)"; style=dashed;
+    pg [label="G", shape=plaintext, style=""]; pp [label="P", shape=plaintext, style=""]; pj [label="Gj", shape=plaintext, style=""];
+    pc [label="c2", fillcolor="#d9f2d9"]; po [label="G'", shape=plaintext, style=""];
+    pg -> pc [label="A1"]; pp -> pc [label="A0"]; pj -> pc [label="B0"]; pc -> po; }
+  subgraph cluster_mux { label="mux2 : 1 c1  (f = SA ? A1 : A0)"; style=dashed;
+    ma [label="d0,d1,sel", shape=plaintext, style=""]; mc [label="c1\nS0=S1=0", fillcolor="#ffe9c7"]; mo [label="y", shape=plaintext, style=""]; ma -> mc -> mo; }
+}

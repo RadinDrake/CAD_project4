@@ -1,0 +1,15 @@
+digraph ctrl {
+  rankdir=LR; fontname="Helvetica"; node [fontname="Helvetica", shape=box, style="rounded,filled", fillcolor="#eef3ff", fontsize=11]; edge [fontname="Helvetica", fontsize=9];
+  label="controller: one-hot token shift register"; labelloc=t;
+  se [label="sample_en", shape=plaintext, style=""];
+  or [label="or_reduce W=7\n(3 c2 levels)\nbusy = |tok", fillcolor="#d9f2d9"];
+  st [label="andn2 (1 c2)\nld_x = sample_en & ~busy", fillcolor="#d9f2d9"];
+  t0 [label="tok[0]\ncycle 1", fillcolor="#fff2b3"]; t1 [label="tok[1]\ncycle 2", fillcolor="#fff2b3"]; t2 [label="tok[2]\ncycle 3", fillcolor="#fff2b3"];
+  t3 [label="tok[3]\ncycle 4", fillcolor="#fff2b3"]; t4 [label="tok[4]\ncycle 5", fillcolor="#fff2b3"]; t5 [label="tok[5]\ncycle 6", fillcolor="#fff2b3"]; t6 [label="tok[6]\ncycle 7", fillcolor="#fff2b3"];
+  se -> st; or -> st [label="busy"]; st -> t0 [label="ld_x"];
+  t0 -> t1 -> t2 -> t3 -> t4 -> t5 -> t6;
+  {t0,t1,t2,t3,t4,t5,t6} -> or [style=dashed];
+  o1 [label="ld_b0, sel_coef=0", shape=plaintext, style=""]; o2 [label="ld_a1, sel_coef[0]", shape=plaintext, style=""]; o3 [label="ld_a2, sel_coef[1]", shape=plaintext, style=""];
+  o5 [label="ld_y (ld_s)", shape=plaintext, style=""]; o6 [label="y_valid", shape=plaintext, style=""];
+  t0 -> o1 [style=dotted]; t1 -> o2 [style=dotted]; t2 -> o3 [style=dotted]; t4 -> o5 [style=dotted]; t5 -> o6 [style=dotted];
+}
