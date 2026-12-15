@@ -25,10 +25,7 @@ module c2(
     output out
 );
 
-  integer fd ;
-  initial begin 
-    $system("c2.exe ");
-  end
+
   wire s0, s1;
 
   assign s1 = A1 | B1;
